@@ -1,40 +1,40 @@
 export const MC = [
   {
-    topic: 'Computer Science Basics',
-    difficulty: 'Easy',
-    prompt: 'A program reads temperature measurements and publishes their average. Which action is an example of processing?',
-    options: ['Reading a measurement from the sensor', 'Calculating the average of the measurements', 'Displaying the average on a screen', 'Saving the measurements to a file'],
+    topic: 'Основы информатики',
+    difficulty: 'Лёгкий',
+    prompt: 'Программа считывает показания температуры и выводит их среднее значение. Какое действие относится к обработке данных?',
+    options: ['Считывание показания с датчика', 'Вычисление среднего значения показаний', 'Вывод среднего значения на экран', 'Сохранение показаний в файл'],
     answer: 1,
   },
   {
-    topic: 'Computer Science Basics',
-    difficulty: 'Medium',
-    prompt: 'An algorithm always adds 2 to a positive integer and repeats until it reaches 15 exactly. Which input shows that the algorithm does not terminate for every positive integer?',
+    topic: 'Основы информатики',
+    difficulty: 'Средний',
+    prompt: 'Алгоритм получает положительное целое число и прибавляет к нему 2, пока результат не станет равен ровно 15. При каком из указанных начальных значений алгоритм не завершится?',
     options: ['5', '11', '13', '12'],
     answer: 3,
   },
   {
-    topic: 'Python Fundamentals',
-    difficulty: 'Easy',
-    prompt: 'What will be printed?',
+    topic: 'Основы Python',
+    difficulty: 'Лёгкий',
+    prompt: 'Что выведет программа?',
     code: `a = 29
 print(a // 6, a % 6)`,
     options: ['4 5', '5 4', '4 4', '5 5'],
     answer: 0,
   },
   {
-    topic: 'Python Fundamentals',
-    difficulty: 'Medium',
-    prompt: 'What will be printed?',
+    topic: 'Основы Python',
+    difficulty: 'Средний',
+    prompt: 'Что выведет программа?',
     code: `text = "notebook"
 print(text[1:5:2] + text[-2:])`,
     options: ['otoo', 'neok', 'oeok', 'oeoo'],
     answer: 2,
   },
   {
-    topic: 'Python Fundamentals',
-    difficulty: 'Medium',
-    prompt: 'What will be printed?',
+    topic: 'Основы Python',
+    difficulty: 'Средний',
+    prompt: 'Что выведет программа?',
     code: `a = 3
 b = a + 4
 a, b = b - a, a * b
@@ -43,19 +43,19 @@ print(a, b)`,
     answer: 3,
   },
   {
-    topic: 'Python Fundamentals',
-    difficulty: 'Medium',
-    prompt: 'Which error occurs when this code runs?',
+    topic: 'Основы Python',
+    difficulty: 'Средний',
+    prompt: 'Какая ошибка возникнет при выполнении этого кода?',
     code: `minutes = "12"
 seconds = 30
 print(minutes * 60 + seconds)`,
-    options: ['ValueError', 'TypeError', 'NameError', 'No error occurs'],
+    options: ['ValueError', 'TypeError', 'NameError', 'Ошибки не будет'],
     answer: 1,
   },
   {
-    topic: 'Decision Structures',
-    difficulty: 'Easy',
-    prompt: 'What will be printed?',
+    topic: 'Условные конструкции',
+    difficulty: 'Лёгкий',
+    prompt: 'Что выведет программа?',
     code: `weight = 10
 if weight < 10:
     print("Small")
@@ -67,9 +67,9 @@ else:
     answer: 2,
   },
   {
-    topic: 'Decision Structures',
-    difficulty: 'Medium',
-    prompt: 'What will be printed?',
+    topic: 'Условные конструкции',
+    difficulty: 'Средний',
+    prompt: 'Что выведет программа?',
     code: `score = 68
 bonus = 7
 if score >= 60:
@@ -80,13 +80,13 @@ elif score >= 60:
     print("Pass")
 else:
     print("Retry")`,
-    options: ['Merit', 'Pass', 'Retry', 'Nothing is printed'],
+    options: ['Merit', 'Pass', 'Retry', 'Программа ничего не выведет'],
     answer: 0,
   },
   {
-    topic: 'Decision Structures',
-    difficulty: 'Hard',
-    prompt: 'What will be printed?',
+    topic: 'Условные конструкции',
+    difficulty: 'Сложный',
+    prompt: 'Что выведет программа?',
     code: `n = 2
 d = 0
 if n > 3 and n % d == 0:
@@ -95,13 +95,13 @@ elif not (d != 0 or n < 2) and n % 2 == 0:
     print("B")
 else:
     print("C")`,
-    options: ['A', 'C', 'ZeroDivisionError occurs before anything is printed', 'B'],
+    options: ['A', 'C', 'Возникнет исключение ZeroDivisionError, прежде чем программа что-либо выведет', 'B'],
     answer: 3,
   },
   {
-    topic: 'Loops',
-    difficulty: 'Medium',
-    prompt: 'What will be printed?',
+    topic: 'Циклы',
+    difficulty: 'Средний',
+    prompt: 'Что выведет программа?',
     code: `total = 0
 for n in range(2, 12, 3):
     if n % 2 == 0:
@@ -113,9 +113,9 @@ print(total)`,
     answer: 1,
   },
   {
-    topic: 'Loops',
-    difficulty: 'Medium',
-    prompt: 'What will be printed?',
+    topic: 'Циклы',
+    difficulty: 'Средний',
+    prompt: 'Что выведет программа?',
     code: `n = 40628
 count = 0
 while n > 0:
@@ -128,9 +128,9 @@ print(count)`,
     answer: 2,
   },
   {
-    topic: 'Loops',
-    difficulty: 'Medium',
-    prompt: 'What will be printed?',
+    topic: 'Циклы',
+    difficulty: 'Средний',
+    prompt: 'Что выведет программа?',
     code: `total = 0
 for n in range(1, 8):
     if n % 3 == 0:
@@ -143,9 +143,9 @@ print(n, total)`,
     answer: 2,
   },
   {
-    topic: 'Loops',
-    difficulty: 'Hard',
-    prompt: 'What will be printed?',
+    topic: 'Циклы',
+    difficulty: 'Сложный',
+    prompt: 'Что выведет программа?',
     code: `total = 0
 for row in range(1, 5):
     for col in range(1, 5):
@@ -159,9 +159,9 @@ print(total)`,
     answer: 3,
   },
   {
-    topic: 'Functions',
-    difficulty: 'Easy',
-    prompt: 'What will be printed?',
+    topic: 'Функции',
+    difficulty: 'Лёгкий',
+    prompt: 'Что выведет программа?',
     code: `def remainder(total, size):
     return total % size
 
@@ -171,9 +171,9 @@ print(left + 3)`,
     answer: 0,
   },
   {
-    topic: 'Functions',
-    difficulty: 'Medium',
-    prompt: 'What will be printed?',
+    topic: 'Функции',
+    difficulty: 'Средний',
+    prompt: 'Что выведет программа?',
     code: `def adjust(value):
     value += 4
 
@@ -184,9 +184,9 @@ print(points, result)`,
     answer: 1,
   },
   {
-    topic: 'Functions',
-    difficulty: 'Hard',
-    prompt: 'What will be printed?',
+    topic: 'Функции',
+    difficulty: 'Сложный',
+    prompt: 'Что выведет программа?',
     code: `step = 3
 
 def update(n, step=2):
@@ -203,9 +203,9 @@ print(apply(5), apply(6))`,
     answer: 2,
   },
   {
-    topic: 'Math and Random Modules',
-    difficulty: 'Medium',
-    prompt: 'What will be printed?',
+    topic: 'Модули math и random',
+    difficulty: 'Средний',
+    prompt: 'Что выведет программа?',
     code: `import math
 
 x = -2.4
@@ -214,9 +214,9 @@ print(math.floor(x) + math.ceil(3.2), int(x))`,
     answer: 0,
   },
   {
-    topic: 'Math and Random Modules',
-    difficulty: 'Medium',
-    prompt: 'Which is the complete set of possible values printed by this code?',
+    topic: 'Модули math и random',
+    difficulty: 'Средний',
+    prompt: 'Какое множество содержит все возможные значения, которые может вывести эта программа?',
     code: `import random
 
 n = random.randrange(4, 13, 3)
@@ -225,16 +225,16 @@ print(n // 2)`,
     answer: 3,
   },
   {
-    topic: 'Files',
-    difficulty: 'Easy',
-    prompt: 'A text file already contains several lines. Which open() mode lets you write a new line at the end while keeping the existing content?',
+    topic: 'Работа с файлами',
+    difficulty: 'Лёгкий',
+    prompt: 'Текстовый файл уже содержит несколько строк. Какой режим функции open() позволяет дописать новую строку в конец файла и сохранить его текущее содержимое?',
     options: ['"w"', '"a"', '"r"', '"x"'],
     answer: 1,
   },
   {
-    topic: 'Files',
-    difficulty: 'Medium',
-    prompt: 'What will be printed? Assume the program can read and write data.txt.',
+    topic: 'Работа с файлами',
+    difficulty: 'Средний',
+    prompt: 'Что выведет программа? Считайте, что у неё есть доступ на чтение и запись файла data.txt.',
     code: `with open("data.txt", "w") as file:
     file.write("6\\n10\\n14\\n")
 
@@ -248,20 +248,20 @@ print(rest - first)`,
     answer: 2,
   },
   {
-    topic: 'Exception Handling',
-    difficulty: 'Medium',
-    prompt: 'Which exception prevents this program from printing a value?',
+    topic: 'Обработка исключений',
+    difficulty: 'Средний',
+    prompt: 'Какое исключение приводит к тому, что программа ничего не выводит?',
     code: `try:
     print(int("3.5") // 0)
 except ZeroDivisionError:
     print("Cannot divide by zero")`,
-    options: ['ValueError', 'ZeroDivisionError', 'TypeError', 'No exception prevents output'],
+    options: ['ValueError', 'ZeroDivisionError', 'TypeError', 'Программа выполнит вывод'],
     answer: 0,
   },
   {
-    topic: 'Exception Handling',
-    difficulty: 'Hard',
-    prompt: 'What will be printed?',
+    topic: 'Обработка исключений',
+    difficulty: 'Сложный',
+    prompt: 'Что выведет программа?',
     code: `total = 0
 for text in ("5", "x", "2"):
     try:
@@ -277,9 +277,9 @@ print(total)`,
     answer: 2,
   },
   {
-    topic: 'Lists, Tuples and 2D Lists',
-    difficulty: 'Medium',
-    prompt: 'What will be printed?',
+    topic: 'Списки, кортежи и двумерные списки',
+    difficulty: 'Средний',
+    prompt: 'Что выведет программа?',
     code: `numbers = [2, 7, 4, 9]
 part = numbers[1:3]
 part[0] = 5
@@ -289,9 +289,9 @@ print(numbers, part)`,
     answer: 1,
   },
   {
-    topic: 'Lists, Tuples and 2D Lists',
-    difficulty: 'Medium',
-    prompt: 'What will be printed?',
+    topic: 'Списки, кортежи и двумерные списки',
+    difficulty: 'Средний',
+    prompt: 'Что выведет программа?',
     code: `values = (8, 3, 6, 1)
 first, second = values[1:3]
 result = (second - first,) + values[-1:]
@@ -300,9 +300,9 @@ print(result)`,
     answer: 3,
   },
   {
-    topic: 'Lists, Tuples and 2D Lists',
-    difficulty: 'Hard',
-    prompt: 'What will be printed?',
+    topic: 'Списки, кортежи и двумерные списки',
+    difficulty: 'Сложный',
+    prompt: 'Что выведет программа?',
     code: `grid = [[1, 2], [3, 4]]
 copy = grid[:]
 copy[0][1] = 7
@@ -315,13 +315,13 @@ print(grid[0][1] + grid[1][0], copy[1][0])`,
 
 export const CD = [
   {
-    topic: 'Decision Structures',
-    difficulty: 'Easy',
-    title: 'Workshop Admission',
-    prompt: 'A lab workshop admits students who meet the age and permission rules. Anyone aged 16 or older may enter. A student aged 13 through 15 may enter only with written permission. Students under 13 cannot enter. Print the admission decision for one student.',
-    input: 'One line with an integer `age` and an integer `permission`, separated by a space. A permission value of `1` means the student has written permission, and `0` means they do not.',
-    output: 'Print `ADMIT` if the student may enter or `DENY` otherwise.',
-    constraints: '0 ≤ age ≤ 120. Permission is 0 or 1.',
+    topic: 'Условные конструкции',
+    difficulty: 'Лёгкий',
+    title: 'Допуск к практикуму',
+    prompt: 'На лабораторный практикум допускают всех, кому исполнилось 16 лет. Участникам от 13 до 15 лет включительно требуется письменное разрешение. Участников младше 13 лет не допускают. Определите, можно ли допустить одного участника.',
+    input: 'В одной строке через пробел даны два целых числа: возраст `age` и признак наличия разрешения `permission`. Значение `1` означает, что письменное разрешение есть, а `0` — что его нет.',
+    output: 'Выведите `ADMIT`, если участника можно допустить, или `DENY` в остальных случаях.',
+    constraints: 'Возраст `age` — целое число от 0 до 120 включительно. Значение `permission` равно 0 или 1.',
     samples: [
       { input: '14 1', output: 'ADMIT' },
       { input: '14 0', output: 'DENY' },
@@ -340,13 +340,13 @@ else:
     print("DENY")`,
   },
   {
-    topic: 'Loops',
-    difficulty: 'Medium',
-    title: 'Rising Readings',
-    prompt: 'A sensor reports a sequence of readings. Compare each reading after the first with the immediately preceding reading. Count how many times the reading strictly increases and add up the sizes of those increases. Equal or lower readings do not count.',
-    input: 'The first line contains `n`. The second line contains `n` space-separated integer readings, in the order received.',
-    output: 'Print the number of increases and then the sum of their sizes on one line, separated by one space.',
-    constraints: '1 ≤ n ≤ 100. Each reading is between −1,000 and 1,000 inclusive. Use a loop to process the sequence.',
+    topic: 'Циклы',
+    difficulty: 'Средний',
+    title: 'Рост показаний датчика',
+    prompt: 'Датчик передаёт последовательность показаний. Сравните каждое показание, кроме первого, с предыдущим. Посчитайте, сколько раз показание выросло, и сложите величины всех таких приростов. Если показание осталось прежним или уменьшилось, пропустите его.',
+    input: 'В первой строке дано количество показаний `n`. Во второй строке через пробел даны `n` целых чисел в порядке поступления показаний.',
+    output: 'Выведите в одной строке через пробел количество приростов и сумму их величин.',
+    constraints: '1 ≤ n ≤ 100. Каждое показание — целое число от −1000 до 1000 включительно. Используйте цикл для обработки последовательности.',
     samples: [
       { input: '6\n3 7 7 2 5 4', output: '2 7' },
       { input: '4\n9 8 8 2', output: '0 0' },
@@ -370,13 +370,13 @@ for i in range(1, n):
 print(count, total)`,
   },
   {
-    topic: 'Functions',
-    difficulty: 'Medium',
-    title: 'Delivery Quotes',
-    prompt: 'Define a function `delivery_cost(weight, express)` that returns the delivery price as an integer. The base price covers up to 3 kilograms and costs 6 dollars. Each kilogram above 3 adds 2 dollars. Express delivery adds 5 dollars to the resulting price. Call the function for each of two parcels, then print both prices and their total.',
-    input: 'Two lines, one per parcel. Each line contains the integer weight in kilograms followed by an integer express flag. The flag `1` means express delivery, and `0` means standard delivery.',
-    output: 'Print three integers separated by spaces on one line: the first price, the second price, and their sum. The function must return its price without printing anything.',
-    constraints: '1 ≤ weight ≤ 30. The express flag is 0 or 1.',
+    topic: 'Функции',
+    difficulty: 'Средний',
+    title: 'Расчёт стоимости доставки',
+    prompt: 'Напишите функцию `delivery_cost(weight, express)`, которая возвращает стоимость доставки целым числом. Доставка посылки весом до 3 кг включительно стоит 6 долларов. За каждый килограмм сверх 3 кг доплачивают 2 доллара. Экспресс-доставка увеличивает рассчитанную стоимость ещё на 5 долларов. Вызовите функцию для каждой из двух посылок и выведите стоимость доставки каждой посылки и общую сумму.',
+    input: 'Даны две строки, по одной на посылку. В каждой строке через пробел даны целый вес в килограммах и целочисленный признак экспресс-доставки. Значение `1` означает экспресс-доставку, а `0` — стандартную доставку.',
+    output: 'Выведите в одной строке через пробел три целых числа в следующем порядке — стоимость доставки первой посылки, стоимость доставки второй посылки и их сумму. Функция должна возвращать стоимость, ничего не выводя.',
+    constraints: '1 ≤ weight ≤ 30. Значение `express` равно 0 или 1.',
     samples: [
       { input: '3 0\n5 1', output: '6 15 21' },
       { input: '1 1\n4 0', output: '11 8 19' },
@@ -403,13 +403,13 @@ second = delivery_cost(weight2, express2)
 print(first, second, first + second)`,
   },
   {
-    topic: 'Files and Exception Handling',
-    difficulty: 'Medium',
-    title: 'Stock Change Log',
-    prompt: 'Read the name of a text file and process its stock changes. Strip surrounding whitespace from each line. Ignore blank lines. Convert every other line with `int()` and add the result to a running total, including zero and negative values. If conversion raises `ValueError`, count that line as invalid and continue. If opening the file raises an I/O exception, report that the file is missing.',
-    input: 'One line of standard input contains the filename. The examples list any file provided to the program. The browser supplies the file contents when you call `open(filename)`.',
-    output: 'If the file opens, print the sum of valid changes and the number of invalid lines, separated by one space. If the file is missing, print only `FILE NOT FOUND`. If no lines contain valid integers, the sum is 0.',
-    constraints: 'A supplied file has 0 to 100 lines. Valid changes are integers between −1,000 and 1,000 inclusive. Every named file is either readable or missing. Use `except ValueError` for invalid changes and `except IOError` for a missing file.',
+    topic: 'Файлы и обработка исключений',
+    difficulty: 'Средний',
+    title: 'Журнал изменений складских остатков',
+    prompt: 'Считайте имя текстового файла и обработайте записанные в нём изменения складских остатков. Удалите пробельные символы с начала и конца каждой строки. Если после этого строка пуста, пропустите её. Каждую непустую строку преобразуйте функцией `int()` и прибавьте результат к сумме, включая нулевые и отрицательные значения. Если преобразование вызывает `ValueError`, посчитайте строку как некорректную и продолжите обработку. Если при открытии файла возникает исключение ввода-вывода, сообщите, что файл отсутствует.',
+    input: 'На стандартный ввод подаётся одна строка с именем файла. Если файл существует, его содержимое показано в примере и доступно программе через `open(filename)`.',
+    output: 'Если файл открылся, выведите через пробел сумму корректных изменений и количество некорректных строк. Если файл отсутствует, выведите только `FILE NOT FOUND`. Если в файле нет корректных целых чисел, сумма равна 0.',
+    constraints: 'В предоставленном файле от 0 до 100 строк. Корректные изменения — целые числа от −1000 до 1000 включительно. Файл с указанным именем либо доступен для чтения, либо отсутствует. Используйте `except ValueError` для некорректных строк и `except IOError` для отсутствующего файла.',
     samples: [
       { input: 'stock.txt', files: { 'stock.txt': ' 12\n-5\nunknown\n\n3\n' }, output: '10 1' },
       { input: 'missing.txt', files: {}, output: 'FILE NOT FOUND' },
@@ -441,13 +441,13 @@ else:
     print(total, invalid)`,
   },
   {
-    topic: 'Lists and 2D Lists',
-    difficulty: 'Hard',
-    title: 'Strongest Column',
-    prompt: 'Store a grid of scores as a 2D list. A column qualifies when it contains no negative values. Find the qualifying column with the largest sum. If multiple qualifying columns have the same largest sum, choose the leftmost. A column of all zeros qualifies.',
-    input: 'The first line contains two integers, `r` and `c`, giving the number of rows and columns. The next `r` lines each contain exactly `c` space-separated integers.',
-    output: 'Print the winning column number (starting at 1 from the left) and its sum, separated by a space. If no column qualifies, print only `NONE`.',
-    constraints: '1 ≤ r, c ≤ 20. Each score is between −100 and 100 inclusive. Use loops to examine the 2D list.',
+    topic: 'Списки и двумерные списки',
+    difficulty: 'Сложный',
+    title: 'Столбец с наибольшей суммой',
+    prompt: 'Сохраните таблицу баллов в виде двумерного списка. Столбец подходит, если в нём нет отрицательных значений. Найдите подходящий столбец с наибольшей суммой значений. Если таких столбцов несколько, выберите самый левый. Столбец из одних нулей тоже подходит.',
+    input: 'В первой строке даны два целых числа `r` и `c` — количество строк и столбцов. В каждой из следующих `r` строк дано ровно `c` целых чисел через пробел.',
+    output: 'Выведите через пробел номер выбранного столбца и сумму его значений. Нумерация столбцов начинается с 1 и идёт слева направо. Если подходящих столбцов нет, выведите только `NONE`.',
+    constraints: '1 ≤ r, c ≤ 20. Каждый балл — целое число от −100 до 100 включительно. Используйте циклы для обхода двумерного списка.',
     samples: [
       { input: '3 4\n1 8 0 2\n5 -1 2 4\n0 7 4 1', output: '4 7' },
       { input: '2 3\n-1 0 3\n10 3 0', output: '2 3' },

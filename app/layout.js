@@ -1,13 +1,13 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Computer Science 1 · Final Exam Practice',
-  description: 'A 70-minute Computer Science 1 practice exam with automatic Python grading.',
+  title: 'Информатика 1 · Подготовка к итоговому экзамену',
+  description: 'Пробный итоговый экзамен по информатике с автоматической проверкой кода на Python. Продолжительность — 70 минут.',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <body>{children}</body>
     </html>
   );

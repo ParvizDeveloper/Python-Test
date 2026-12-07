@@ -13,19 +13,20 @@ async function runCase(code, { input, output, files = {}, check }) {
     __future__: Python.python3,
     execLimit: 1000,
     yieldLimit: 50,
+    timeoutMsg: () => 'Превышено время выполнения программы.',
     inputfun: () => {
-      if (lineIndex >= lines.length) throw new Python.builtin.EOFError('No more input');
+      if (lineIndex >= lines.length) throw new Python.builtin.EOFError('Входные данные закончились');
       return lines[lineIndex++];
     },
     inputfunTakesPrompt: false,
     output: (text) => {
       printed += text;
-      if (printed.length > 4000) throw new Python.builtin.RuntimeError('Output limit exceeded');
+      if (printed.length > 4000) throw new Python.builtin.RuntimeError('Превышен допустимый объём вывода');
     },
     read: (name) => {
       if (Object.hasOwn(files, name)) return files[name];
       if (Object.hasOwn(stdlib, name)) return stdlib[name];
-      throw new Python.builtin.IOError('No such file: ' + name);
+      throw new Python.builtin.IOError('Файл не найден: ' + name);
     },
     fileopen: (file) => {
       if (Object.hasOwn(files, file.name) && file.data$ && !file.data$.endsWith('\n')) {
@@ -42,19 +43,19 @@ async function runCase(code, { input, output, files = {}, check }) {
       Python.importMainWithBody('<submission>', false, code, true)
     ));
     if (normalize(printed) !== output) {
-      return { ok: false, detail: 'Expected ' + JSON.stringify(output) + ', received ' + JSON.stringify(normalize(printed)) + '.' };
+      return { ok: false, detail: `Ожидалось ${JSON.stringify(output)}, получено ${JSON.stringify(normalize(printed))}.` };
     }
     if (check) {
       const fn = module.$d.delivery_cost;
-      if (!fn) return { ok: false, detail: 'Define delivery_cost(weight, express).' };
+      if (!fn) return { ok: false, detail: 'Определите функцию delivery_cost(weight, express).' };
       const previousOutput = printed;
       const args = check.args.map((value) => new Python.builtin.int_(value));
       const value = await Python.misceval.asyncToPromise(() => Python.misceval.callsimOrSuspendArray(fn, args));
       if (value?.ob$type !== Python.builtin.int_ || value.v !== check.returns || printed !== previousOutput) {
-        return { ok: false, detail: 'delivery_cost must return the correct integer without printing.' };
+        return { ok: false, detail: 'Функция delivery_cost должна возвращать правильное целое число и ничего не выводить.' };
       }
     }
-    return { ok: true, detail: 'Passed' };
+    return { ok: true, detail: 'Пройден' };
   } catch (error) {
     return { ok: false, detail: String(error).split('\n')[0] };
   }

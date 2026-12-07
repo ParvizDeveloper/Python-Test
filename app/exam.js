@@ -57,11 +57,11 @@ function SampleCheck({ code, samples }) {
     <>
       <div className="row">
         <button className="g" disabled={running} onClick={runSamples}>
-          {running ? 'Running examples…' : 'Run examples'}
+          {running ? 'Проверяем примеры…' : 'Проверить на примерах'}
         </button>
       </div>
       <div aria-live="polite">
-        {feedback?.results && <TestFeedback results={feedback.results} label="Example" />}
+        {feedback?.results && <TestFeedback results={feedback.results} label="Пример" />}
         {feedback?.error && <p className="bad-t">{feedback.error}</p>}
       </div>
     </>
@@ -74,30 +74,30 @@ function ProgrammingTask({ task, number, code, onChange, editable, review }) {
       <h3>{number}. {task.title}</h3>
       <p><Fmt text={task.prompt} /></p>
       <dl className="formats">
-        <dt>Input Format</dt>
+        <dt>Формат ввода</dt>
         <dd><Fmt text={task.input} /></dd>
-        <dt>Output Format</dt>
+        <dt>Формат вывода</dt>
         <dd><Fmt text={task.output} /></dd>
-        <dt>Constraints</dt>
+        <dt>Ограничения</dt>
         <dd><Fmt text={task.constraints} /></dd>
       </dl>
       <div className="examples">
         {task.samples.map((sample, i) => (
           <div key={i}>
-            <h4>Example {i + 1}</h4>
-            <div>Input</div>
+            <h4>Пример {i + 1}</h4>
+            <div>Ввод</div>
             <pre className="block">{sample.input}</pre>
             {sample.files && (
               Object.keys(sample.files).length ? (
                 Object.entries(sample.files).map(([name, contents]) => (
                   <div key={name}>
-                    <div>Contents of <code>{name}</code></div>
+                    <div>Содержимое файла <code>{name}</code></div>
                     <pre className="block">{contents}</pre>
                   </div>
                 ))
-              ) : <p>No file is provided.</p>
+              ) : <p>Файл отсутствует.</p>
             )}
-            <div>Output</div>
+            <div>Вывод</div>
             <pre className="block">{sample.output}</pre>
           </div>
         ))}
@@ -106,9 +106,9 @@ function ProgrammingTask({ task, number, code, onChange, editable, review }) {
       {editable && <SampleCheck code={code} samples={task.samples} />}
       {review && (
         <section className="task-review">
-          <p><b>{review.points} / {POINTS_PER_TASK} points</b></p>
-          <TestFeedback results={review.feedback} label="Test" />
-          <h4>Reference solution</h4>
+          <p><b>{review.points} / {POINTS_PER_TASK} points</b> баллов за задачу</p>
+          <TestFeedback results={review.feedback} label="Тест" />
+          <h4>Эталонное решение</h4>
           <PythonBlock code={review.solution} />
         </section>
       )}
@@ -149,7 +149,7 @@ export default function Exam({ questions, tasks }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(snapshot.choices),
       });
-      if (!response.ok) throw new Error('Submission failed');
+      if (!response.ok) throw new Error('Не удалось отправить ответы');
       const review = await response.json();
       const programming = await Promise.all(review.tasks.map(async ({ solution, tests }, i) => {
         const feedback = await runCases(snapshot.code[i], tests);
@@ -163,7 +163,7 @@ export default function Exam({ questions, tasks }) {
         programmingPoints: programming.reduce((sum, task) => sum + task.points, 0),
       });
     } catch {
-      setError('The exam could not be graded. Retry grading to submit the same answers.');
+      setError('Не удалось проверить работу. Нажмите «Повторить проверку», чтобы отправить те же ответы ещё раз.');
     } finally {
       setBusy(false);
     }
@@ -198,7 +198,7 @@ export default function Exam({ questions, tasks }) {
   }, [result]);
 
   function reset() {
-    if (!window.confirm('Reset all answers and start a new attempt?')) return;
+    if (!window.confirm('Сбросить все ответы и начать новую попытку?')) return;
     setAttempt(null);
     setSubmission(null);
     setResult(null);
@@ -215,30 +215,30 @@ export default function Exam({ questions, tasks }) {
 
   return (
     <main className="w">
-      <h1>🐍 Computer Science 1 · Final Exam Practice</h1>
-      <p className="sub">{total} questions · {maxPoints} points · 70 minutes</p>
+      <h1>🐍 Информатика 1 · Подготовка к итоговому экзамену</h1>
+      <p className="sub">{total} заданий · {maxPoints} баллов · 70 минут</p>
 
       {!attempt ? (
         <>
-          <p>Choose one answer for each multiple-choice question and write a Python program for each programming task. The timer starts when you select Start exam. At zero, your current answers are submitted automatically.</p>
-          <button onClick={start}>Start exam</button>
+          <p>В первой части выберите один ответ на каждый вопрос. Во второй части напишите по одной программе на Python для каждой задачи. Таймер запустится, когда вы нажмёте «Начать тест». Когда время истечёт, ваши ответы будут отправлены автоматически.</p>
+          <button onClick={start}>Начать тест</button>
         </>
       ) : (
         <>
           <div className="bar">
-            <div role="progressbar" aria-label="Questions answered" aria-valuenow={answered} aria-valuemax={total}>
+            <div role="progressbar" aria-label="Число выполненных заданий" aria-valuenow={answered} aria-valuemax={total}>
               <i style={{ width: `${(answered / total) * 100}%` }} />
             </div>
             <small className="bar-status">
-              <span>Answered {answered} of {total}</span>
-              <span>{submission ? 'Attempt submitted' : <>Time remaining <strong role="timer">{clock}</strong></>}</span>
+              <span>Выполнено {answered} из {total}</span>
+              <span>{submission ? 'Ответы отправлены' : <>Осталось времени <strong role="timer">{clock}</strong></>}</span>
             </small>
           </div>
 
-          <h2>Part 1 — Multiple Choice ({questions.length} points)</h2>
+          <h2>Часть 1. Вопросы с выбором ответа ({questions.length} баллов)</h2>
           {questions.map(({ prompt, code: snippet, options }, i) => (
             <fieldset className="q" key={i}>
-              <legend className="sr-only">Question {i + 1}. {prompt}</legend>
+              <legend className="sr-only">Вопрос {i + 1}. {prompt}</legend>
               <p><b>{i + 1}.</b> {prompt}</p>
               {snippet && <PythonBlock code={snippet} />}
               {attempt.order[i].map((option, position) => {
@@ -259,15 +259,15 @@ export default function Exam({ questions, tasks }) {
                       }}
                     />
                     {' '}<span>{'ABCD'[position]})</span>{options[option]}
-                    {correct && <small className="answer-note"> · Correct answer</small>}
+                    {correct && <small className="answer-note"> · Правильный ответ</small>}
                   </label>
                 );
               })}
             </fieldset>
           ))}
 
-          <h2>Part 2 — Programming Tasks ({tasks.length * POINTS_PER_TASK} points)</h2>
-          <p className="sub">Read standard input with input() and write output with print(). Each task has five graded tests worth one point each. Run the examples to check your program before submitting.</p>
+          <h2>Часть 2. Задачи по программированию ({tasks.length * POINTS_PER_TASK} баллов)</h2>
+          <p className="sub">Считывайте данные с помощью input() и выводите результат с помощью print(). В каждой задаче пять зачётных тестов по одному баллу. Перед сдачей можно проверить программу на примерах.</p>
           {tasks.map((task, i) => (
             <ProgrammingTask
               key={task.title}
@@ -285,18 +285,18 @@ export default function Exam({ questions, tasks }) {
           ))}
 
           <div className="row">
-            {editable && <button onClick={finish}>Submit exam</button>}
-            {busy && <button disabled>Grading…</button>}
-            {error && <button onClick={() => grade(submission)}>Retry grading</button>}
-            <button className="g" disabled={busy} onClick={reset}>Start over</button>
+            {editable && <button onClick={finish}>Сдать тест</button>}
+            {busy && <button disabled>Проверяем ответы…</button>}
+            {error && <button onClick={() => grade(submission)}>Повторить проверку</button>}
+            <button className="g" disabled={busy} onClick={reset}>Начать заново</button>
           </div>
           {error && <p role="alert" className="bad-t">{error}</p>}
 
           {result && (
-            <section id="res" ref={resultRef} aria-label="Exam results" aria-live="polite">
-              <b className="big">{result.multipleChoice + result.programmingPoints} / {maxPoints}</b> points
+            <section id="res" ref={resultRef} aria-label="Результаты теста" aria-live="polite">
+              <b className="big">{result.multipleChoice + result.programmingPoints} / {maxPoints}</b> баллов
               <p className="sub">
-                Multiple Choice {result.multipleChoice}/{questions.length} · Programming {result.programmingPoints}/{tasks.length * POINTS_PER_TASK}
+                Вопросы с выбором ответа {result.multipleChoice}/{questions.length} · Программирование {result.programmingPoints}/{tasks.length * POINTS_PER_TASK}
               </p>
             </section>
           )}

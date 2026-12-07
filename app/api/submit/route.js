@@ -5,7 +5,7 @@ export async function POST(request) {
   if (!Array.isArray(choices) || choices.length !== MC.length || choices.some((choice) => (
     choice !== null && (!Number.isInteger(choice) || choice < 0 || choice >= 4)
   ))) {
-    return Response.json({ error: 'Invalid multiple-choice submission.' }, { status: 400 });
+    return Response.json({ error: 'Неверный формат ответов на вопросы с выбором.' }, { status: 400 });
   }
 
   return Response.json({

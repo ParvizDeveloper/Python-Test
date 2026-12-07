@@ -30,7 +30,7 @@ export function PythonEditor({ title, value, onChange, readOnly }) {
     <div className="editor">
       <pre ref={backdrop} aria-hidden="true"><PythonCode code={value + '\n'} /></pre>
       <textarea
-        aria-label={`Python code for ${title}`}
+        aria-label={`Код на Python для задачи «${title}»`}
         spellCheck={false}
         autoCapitalize="off"
         autoComplete="off"

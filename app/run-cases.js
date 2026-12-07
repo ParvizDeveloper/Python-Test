@@ -1,6 +1,6 @@
 export function runCases(code, cases) {
   if (!code.trim()) {
-    return Promise.resolve(cases.map(() => ({ ok: false, detail: 'No code submitted.' })));
+    return Promise.resolve(cases.map(() => ({ ok: false, detail: 'Код не введён.' })));
   }
 
   return new Promise((resolve, reject) => {
@@ -18,12 +18,12 @@ export function runCases(code, cases) {
     function unavailable() {
       clearTimeout(timer);
       worker?.terminate();
-      reject(new Error('The Python runner could not start.'));
+      reject(new Error('Не удалось запустить проверку кода на Python.'));
     }
 
     try {
       worker = new Worker('/skulpt/exam-worker.js');
-      timer = setTimeout(() => complete('The Python runner timed out.'), 10000);
+      timer = setTimeout(() => complete('Превышено время выполнения программы.'), 10000);
       worker.onmessage = ({ data }) => {
         results.push(data);
         if (results.length === cases.length) complete();
